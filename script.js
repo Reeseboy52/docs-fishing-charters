@@ -85,6 +85,30 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 updateParallax();
 
+// Keep the mobile call prompt out of the hero and the final contact section.
+const mobileBookingBar = document.querySelector('.mobile-booking-bar');
+const heroSection = document.querySelector('.hero');
+const contactSection = document.querySelector('.contact-section');
+if (mobileBookingBar && heroSection && contactSection) {
+  let bookingBarFrame = 0;
+  const updateMobileBookingBar = () => {
+    bookingBarFrame = 0;
+    const heroPassed = heroSection.getBoundingClientRect().bottom <= 0;
+    const contactReached = contactSection.getBoundingClientRect().top <= window.innerHeight * 0.92;
+    mobileBookingBar.classList.toggle(
+      'is-visible',
+      mobileView.matches && heroPassed && !contactReached
+    );
+  };
+  const requestMobileBookingBarUpdate = () => {
+    if (!bookingBarFrame) bookingBarFrame = requestAnimationFrame(updateMobileBookingBar);
+  };
+  window.addEventListener('scroll', requestMobileBookingBarUpdate, { passive: true });
+  window.addEventListener('resize', requestMobileBookingBarUpdate, { passive: true });
+  mobileView.addEventListener?.('change', requestMobileBookingBarUpdate);
+  updateMobileBookingBar();
+}
+
 // Use the sound from the active YouTube background video, only after a user click.
 const soundButton = document.getElementById('marshSound');
 const desktopVideo = document.getElementById('heroVideoDesktop');

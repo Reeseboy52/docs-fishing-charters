@@ -206,3 +206,35 @@ h2{line-height:1.06}
   .article-hero h1{line-height:1.04;letter-spacing:-.012em}
   .boat-card-content{padding:24px}
 }
+
+/* Mobile booking prompt: available after the hero, then dismissed near contact details. */
+.mobile-booking-bar{display:none}
+@media(max-width:560px){
+  .mobile-booking-bar{
+    position:fixed;
+    z-index:40;
+    right:14px;
+    bottom:max(12px,env(safe-area-inset-bottom));
+    left:14px;
+    min-height:64px;
+    padding:10px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    background:var(--red);
+    color:#fff;
+    border:1px solid #ffffff55;
+    box-shadow:0 16px 45px #0007;
+    text-decoration:none;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(calc(100% + 28px));
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .mobile-booking-bar.is-visible{opacity:1;pointer-events:auto;transform:none}
+  .mobile-booking-bar span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .mobile-booking-bar strong{font-size:.8rem;letter-spacing:.07em;text-align:right;text-transform:uppercase;white-space:nowrap}
+  .mobile-booking-bar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-booking-bar{transition:none}}
